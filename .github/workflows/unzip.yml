@@ -1,0 +1,21 @@
+name: Unzip Source
+on:
+  push:
+    paths:
+      - '*.zip'
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Unzip
+        run: |
+          unzip -o AKI_MOD_AOV_Source.zip
+          rm AKI_MOD_AOV_Source.zip
+      - name: Push
+        run: |
+          git config user.name "nguyenkhanh1162005-lang"
+          git config user.email "nguyenkhanh1162005@gmail.com"
+          git add .
+          git commit -m "Extract source files"
+          git push
