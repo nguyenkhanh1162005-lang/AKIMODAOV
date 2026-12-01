@@ -1,8 +1,6 @@
 name: Unzip Source
 on:
-  push:
-    paths:
-      - '*.zip'
+  workflow_dispatch:
 jobs:
   unzip:
     runs-on: ubuntu-latest
