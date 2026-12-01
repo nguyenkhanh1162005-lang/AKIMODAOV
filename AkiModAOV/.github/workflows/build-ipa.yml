@@ -1,0 +1,68 @@
+name: Build AKI MOD AOV IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Select Xcode
+      run: sudo xcode-select -s /Applications/Xcode_15.4.app
+    
+    - name: Show Xcode version
+      run: xcodebuild -version
+    
+    - name: Build (no signing)
+      run: |
+        xcodebuild \
+          -project AkiModAOV.xcodeproj \
+          -scheme AkiModAOV \
+          -configuration Release \
+          -sdk iphoneos \
+          CODE_SIGNING_ALLOWED=NO \
+          ONLY_ACTIVE_ARCH=NO \
+          -derivedDataPath build/
+    
+    - name: Package IPA
+      run: |
+        mkdir -p Payload
+        cp -r build/Build/Products/Release-iphoneos/AkiModAOV.app Payload/
+        zip -r "AKI_MOD_AOV_v1.0.ipa" Payload/
+        rm -rf Payload
+    
+    - name: Upload IPA artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: AKI-MOD-AOV-IPA
+        path: AKI_MOD_AOV_v1.0.ipa
+        retention-days: 30
+    
+    - name: Create Release
+      if: github.ref == 'refs/heads/main'
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: v1.0.${{ github.run_number }}
+        name: AKI MOD AOV v1.0.${{ github.run_number }}
+        files: AKI_MOD_AOV_v1.0.ipa
+        body: |
+          ## AKI MOD AOV
+          
+          ### Cài đặt
+          1. Tải file `.ipa` về
+          2. Import vào **ESign** hoặc **TrollStore**
+          3. Ký và cài đặt
+          
+          ### Tính năng
+          - 🔀 Gộp file mod .zip
+          - ⬇️ Đè file vào container (TrollStore)
+          - 🔄 Convert .zip ↔ .3105
+          - 🛒 Kho Mod từ GitHub
+          - 📁 Trình duyệt file
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

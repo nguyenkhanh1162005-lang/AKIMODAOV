@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mod_001",
+    "name": "Skin Quillen Bóng Tối V2",
+    "hero": "Quillen",
+    "category": "Skin",
+    "size": 45000000,
+    "downloadURL": "https://github.com/nguyenkhanh1162005-lang/Aki-AOV-Tools/releases/download/mods/quillen_shadow_v2.zip",
+    "thumbnailURL": null,
+    "version": "1.64.1"
+  },
+  {
+    "id": "mod_002",
+    "name": "Combo 10 Tướng Full Hiệu Ứng",
+    "hero": "Multi",
+    "category": "Combo",
+    "size": 128000000,
+    "downloadURL": "https://github.com/nguyenkhanh1162005-lang/Aki-AOV-Tools/releases/download/mods/combo_10_heroes.zip",
+    "thumbnailURL": null,
+    "version": "1.64.1"
+  },
+  {
+    "id": "mod_003",
+    "name": "Nút Bấm 4K + Thông Báo Hạ Gục AKI",
+    "hero": "UI",
+    "category": "Nút & Hạ",
+    "size": 9500000,
+    "downloadURL": "https://github.com/nguyenkhanh1162005-lang/Aki-AOV-Tools/releases/download/mods/ui_buttons_aki.zip",
+    "thumbnailURL": null,
+    "version": "1.64.1"
+  }
+]
