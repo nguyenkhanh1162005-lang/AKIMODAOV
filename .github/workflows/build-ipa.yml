@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-13
 
     steps:
     - uses: actions/checkout@v4
@@ -15,7 +15,7 @@ jobs:
     - name: Select Xcode
       run: |
         ls /Applications/ | grep Xcode
-        sudo xcode-select -s /Applications/Xcode_15.4.app
+        sudo xcode-select -s /Applications/Xcode_15.2.app
 
     - name: Show Xcode version
       run: xcodebuild -version
