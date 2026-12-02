@@ -7,44 +7,40 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
-    
+    runs-on: macos-15
+
     steps:
     - uses: actions/checkout@v4
-    
+
     - name: Select Xcode
-      run: sudo xcode-select -s /Applications/Xcode_15.4.app
-    
+      run: |
+        ls /Applications/ | grep Xcode
+        sudo xcode-select -s /Applications/Xcode_16.2.app
+
+    - name: Show Xcode version
+      run: xcodebuild -version
+
     - name: Build (no signing)
       run: |
         xcodebuild \
-          -project AkiModAOV/AkiModAOV.xcodeproj \
+          -project AkiModAOV.xcodeproj \
           -scheme AkiModAOV \
           -configuration Release \
           -sdk iphoneos \
           CODE_SIGNING_ALLOWED=NO \
           ONLY_ACTIVE_ARCH=NO \
           -derivedDataPath build/
-    
+
     - name: Package IPA
       run: |
         mkdir -p Payload
         cp -r build/Build/Products/Release-iphoneos/AkiModAOV.app Payload/
         zip -r "AKI_MOD_AOV_v1.0.ipa" Payload/
         rm -rf Payload
-    
+
     - name: Upload IPA artifact
       uses: actions/upload-artifact@v4
       with:
         name: AKI-MOD-AOV-IPA
         path: AKI_MOD_AOV_v1.0.ipa
         retention-days: 30
-    
-    - name: Create Release
-      uses: softprops/action-gh-release@v2
-      with:
-        tag_name: v1.0.${{ github.run_number }}
-        name: AKI MOD AOV v1.0.${{ github.run_number }}
-        files: AKI_MOD_AOV_v1.0.ipa
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
